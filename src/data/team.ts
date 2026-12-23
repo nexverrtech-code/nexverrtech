@@ -14,14 +14,6 @@ export interface TeamMember {
  */
 export const foundingTeam: TeamMember[] = [
   {
-    name: 'Panneer Selvam M',
-    role: 'Co-Founder / Software Developer',
-  },
-  {
-    name: 'Moneswar S',
-    role: 'Co-Founder / UI/UX & Frontend Developer',
-  },
-  {
     name: 'Abhishek',
     role: 'Co-Founder / Business Development & Client Acquisition',
   },
