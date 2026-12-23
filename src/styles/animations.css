@@ -1,0 +1,140 @@
+/* Entrances. Content is visible by default; JS adds data-reveal="wait" only to
+   elements still below the fold, so nothing depends on scripts to be read. */
+[data-reveal='wait'] {
+  opacity: 0;
+  transform: translate3d(0, 1.5rem, 0);
+}
+[data-reveal='in'] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.7s var(--nx-ease) var(--reveal-delay, 0s),
+    transform 0.9s var(--nx-ease) var(--reveal-delay, 0s);
+}
+
+/* The unfold: a wipe along the logo's rising diagonal. */
+@keyframes nx-unfold {
+  from {
+    clip-path: polygon(0 0, 0 0, -60% 100%, -60% 100%);
+  }
+  to {
+    clip-path: polygon(0 0, 160% 0, 100% 100%, -60% 100%);
+  }
+}
+.nx-unfold {
+  animation: nx-unfold 0.8s var(--nx-ease-fold) both;
+}
+
+/* Page transitions use the same wipe. */
+@view-transition {
+  navigation: none;
+}
+::view-transition-old(root) {
+  animation: 0.3s linear both nx-fade-out;
+}
+::view-transition-new(root) {
+  animation: nx-unfold 0.55s var(--nx-ease-fold) both;
+}
+::view-transition-group(project-screen) {
+  animation-duration: 0.55s;
+  animation-timing-function: var(--nx-ease);
+}
+@keyframes nx-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* The mark, drawn as one stroke. Loading states only. */
+@keyframes nx-draw {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  60%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+.nx-draw path {
+  stroke-dasharray: 1;
+  animation: nx-draw 1.5s var(--nx-ease-fold) infinite;
+}
+
+/* A signal travelling along a connector. */
+@keyframes nx-signal {
+  from {
+    stroke-dashoffset: 1.1;
+  }
+  to {
+    stroke-dashoffset: -0.1;
+  }
+}
+.nx-signal {
+  stroke-dasharray: 0.12 1.2;
+  animation: nx-signal 2.6s linear infinite;
+}
+
+/* Arrow on buttons: leaves along the logo's own axis and returns from below. */
+.nx-arrow {
+  transition: transform 0.45s var(--nx-ease);
+}
+.group:hover .nx-arrow {
+  transform: translate(2px, -2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+  .nx-signal {
+    display: none;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* Dialogs unfold on open and fade on close. */
+.nx-dialog {
+  color: inherit;
+  opacity: 0;
+  transform: translate3d(0, 1.25rem, 0);
+  transition:
+    opacity 0.28s ease,
+    transform 0.42s var(--nx-ease),
+    overlay 0.42s allow-discrete,
+    display 0.42s allow-discrete;
+}
+.nx-dialog[open] {
+  opacity: 1;
+  transform: none;
+}
+.nx-dialog::backdrop {
+  background: rgb(32 33 61 / 0);
+  transition:
+    background-color 0.3s ease,
+    overlay 0.42s allow-discrete,
+    display 0.42s allow-discrete;
+}
+.nx-dialog[open]::backdrop {
+  background: rgb(32 33 61 / 0.45);
+}
+@starting-style {
+  .nx-dialog[open] {
+    opacity: 0;
+    transform: translate3d(0, 1.25rem, 0);
+  }
+  .nx-dialog[open]::backdrop {
+    background: rgb(32 33 61 / 0);
+  }
+}

@@ -1,0 +1,54 @@
+/*
+ * Soft Aurora: the only place a colour, radius or duration is defined.
+ * tailwind.config.ts maps utility names onto these variables.
+ */
+:root {
+  /* palette */
+  --nx-pearl: #fafaff;
+  --nx-lavender: #eee9ff;
+  --nx-powder: #e3f1ff;
+  --nx-blush: #ffe8f1;
+  --nx-mint: #ddf7ef;
+  --nx-violet: #6546d7;
+  --nx-violet-deep: #4f33b8;
+  --nx-indigo: #20213d;
+  --nx-slate: #535d73;
+  --nx-slate-soft: #5f6981;
+
+  /* roles */
+  --nx-bg: var(--nx-pearl);
+  --nx-surface: #ffffff;
+  --nx-text: var(--nx-indigo);
+  --nx-text-muted: var(--nx-slate);
+  --nx-text-faint: var(--nx-slate-soft);
+  --nx-border: rgb(32 33 61 / 0.11);
+  --nx-border-strong: rgb(32 33 61 / 0.2);
+  --nx-shadow: 0 18px 50px -34px rgb(60 45 130 / 0.45);
+
+  /*
+   * The fold. In the logo, the top-left and bottom-right turns are round and
+   * the other two ends are cut. Every signature surface repeats that corner
+   * pattern, and every reveal travels along the same rising diagonal.
+   */
+  --nx-r: 2rem;
+  --nx-r-cut: 0.375rem;
+  --nx-fold: var(--nx-r) var(--nx-r-cut) var(--nx-r) var(--nx-r-cut);
+  --nx-fold-sm: 1.125rem 0.25rem 1.125rem 0.25rem;
+
+  /* rhythm */
+  --nx-nav-height: 5.5rem;
+  --nx-section: clamp(4.5rem, 3rem + 6vw, 8.5rem);
+
+  /* motion */
+  --nx-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --nx-ease-fold: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Phones: the same system at a tighter scale. */
+@media (max-width: 639px) {
+  :root {
+    --nx-r: 1.5rem;
+    --nx-nav-height: 4.75rem;
+    --nx-section: 2.25rem;
+  }
+}

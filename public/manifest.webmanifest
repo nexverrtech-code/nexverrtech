@@ -1,0 +1,22 @@
+{
+  "name": "NEXVERR TECHNOLOGIES",
+  "short_name": "NEXVERR",
+  "description": "Software and website development company in Erode, Tamil Nadu.",
+  "start_url": "/",
+  "display": "browser",
+  "lang": "en-IN",
+  "background_color": "#FAFAFF",
+  "theme_color": "#FAFAFF",
+  "icons": [
+    {
+      "src": "/brand/nexverr-mark.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/brand/nexverr-symbol.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

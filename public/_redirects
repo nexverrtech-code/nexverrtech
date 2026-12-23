@@ -1,0 +1,11 @@
+# Read by Cloudflare Pages and Workers static assets. Keep vercel.json in step.
+/terms                /terms-and-conditions   301
+/terms-of-service     /terms-and-conditions   301
+/privacy              /privacy-policy         301
+/industries           /solutions              301
+/industries/*         /solutions/:splat       301
+/portfolio            /projects               301
+/work                 /projects               301
+/insights             /blog                   301
+/milestones           /updates                301
+/home                 /                       301

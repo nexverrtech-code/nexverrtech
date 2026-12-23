@@ -1,0 +1,16 @@
+// Only for a Cloudflare *Workers* project. Pages needs none of this.
+// Copy to wrangler.jsonc in the project root and set "name" to the existing project.
+{
+  "name": "REPLACE-WITH-YOUR-PROJECT-NAME",
+  "main": "deploy/worker.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // /services/erp-systems, never /services/erp-systems/ or .html
+    "html_handling": "drop-trailing-slash",
+    // Unknown addresses get 404.html with a real 404 status.
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  }
+}
