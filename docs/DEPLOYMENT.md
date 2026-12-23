@@ -2,8 +2,8 @@
 
 ## 1. Environment variables
 
-Set these in the hosting dashboard, then rebuild. For a build on your own computer, put them
-in `.env`; `.env.example` is only a template and is never read. `VITE_` values are public.
+Public values live in `.env.production`, which is committed. Edit it and push. `.env.example`
+is only a template and is never read. `VITE_` values are public.
 
 | Variable | Needed | Purpose |
 | --- | --- | --- |
@@ -22,23 +22,18 @@ prints a warning.
 
 ## 2. Cloudflare
 
-The live domain answers from Cloudflare. Open the dashboard and check which type the
-project is.
+The site is a Cloudflare **Workers** project named `nexverrtech`, connected to the GitHub
+repository. Every push to `main` builds and deploys it.
 
-**Pages**
+- Build command `npm run build`, deploy command `npx wrangler deploy`.
+- `wrangler.jsonc` tells Cloudflare what to publish. Without it the deploy step fails and the
+  previous version stays live. Keep its `name` the same as the project in the dashboard.
+- `public/_headers` and `public/_redirects` are applied automatically, and unknown addresses
+  answer with a real 404.
+- Public settings come from `.env.production`. A build variable of the same name in the
+  dashboard wins over the file.
 
-1. Build command `npm run build`, output directory `dist`.
-2. `public/_headers`, `public/_redirects` and `404.html` are picked up automatically.
-3. `functions/api/enquiry.ts` becomes `/api/enquiry` automatically.
-
-**Workers with static assets**
-
-1. Copy `deploy/wrangler.example.jsonc` to `wrangler.jsonc` in the project root.
-2. Set `name` to the existing project's exact name. A wrong name creates a second project.
-3. Keep `not_found_handling` as `404-page`. The previous site answered unknown addresses
-   with status 200, which search engines treat as soft 404s.
-
-**Domain settings, both types.** Checked on 22 December 2026, the live domain had three
+**Domain settings.** Checked on 22 December 2026, the live domain had three
 problems that code cannot fix. In the Cloudflare dashboard for nexverrtech.com:
 
 1. **SSL/TLS, Edge Certificates:** turn on Always Use HTTPS. `http://` currently answers 200
@@ -48,8 +43,6 @@ problems that code cannot fix. In the Cloudflare dashboard for nexverrtech.com:
 3. **AI crawler controls** (under Security or AI Crawl Control): allow AI crawlers. GPTBot,
    ClaudeBot, CCBot and Amazonbot currently receive 403, whatever `robots.txt` says. Turn off
    managed `robots.txt` too, if it is on, so ours is served unchanged.
-
-Deploy to a preview address first and run the checks in step 4.
 
 `vercel.json` carries the same rules if the site is ever moved to Vercel. The enquiry
 function would then need a small `api/` wrapper around `server/enquiry.ts`.
@@ -63,18 +56,16 @@ can use the WhatsApp button.
 1. Create a Resend account. In Domains, add `nexverrtech.com` and copy the DNS records it
    shows into Cloudflare DNS. Wait until Resend says Verified.
 2. In Resend, create an API key with **Sending access** only, limited to that domain.
-3. In the Cloudflare project settings, add `RESEND_API_KEY` as an encrypted secret for
-   production. Never put it in `.env`, in the code or in a `VITE_` variable.
-4. Add the build variable `VITE_ENQUIRY_ENDPOINT` with the value `/api/enquiry`, and
-   redeploy.
+3. In the Worker's Settings, Variables and Secrets (not the build variables), add
+   `RESEND_API_KEY` with type Secret. Never put it in `.env`, in the code or in a `VITE_` variable.
+4. `VITE_ENQUIRY_ENDPOINT=/api/enquiry` is already set in `.env.production`.
 5. Send a test enquiry with a PDF from the live site. Confirm it arrives, and check spam.
 6. Add a Cloudflare rate limiting rule for `/api/enquiry`, for example 5 requests a minute
    for each address. The function itself does not limit repeat senders.
 
 `ENQUIRY_TO` and `ENQUIRY_FROM` are optional and change the inbox and the sender. If mail
 does not arrive, open the function logs: they show Resend's reason, such as an unverified
-domain. On Cloudflare Pages, uploading only the `dist` folder in the dashboard leaves the
-function out. Use a Git build or `npx wrangler pages deploy dist` from the project root.
+domain.
 
 To go back to WhatsApp and email drafts, leave `VITE_ENQUIRY_ENDPOINT` blank and rebuild.
 

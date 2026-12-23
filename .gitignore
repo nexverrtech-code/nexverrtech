@@ -18,3 +18,5 @@ yarn-error.log*
 
 # Snapshot of the site before the December 2026 rebuild
 backup
+.wrangler
+.dev.vars*

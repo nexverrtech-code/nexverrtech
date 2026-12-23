@@ -1,6 +1,6 @@
 import { handleEnquiry, type EnquiryEnv } from '../server/enquiry';
 
-/** Entry for Cloudflare Workers with static assets. See wrangler.example.jsonc. */
+/** Entry for Cloudflare Workers with static assets. See wrangler.jsonc. */
 interface Env extends EnquiryEnv {
   ASSETS: { fetch(request: Request): Promise<Response> };
 }

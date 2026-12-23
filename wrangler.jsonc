@@ -1,9 +1,12 @@
-// Only for a Cloudflare *Workers* project. Pages needs none of this.
-// Copy to wrangler.jsonc in the project root and set "name" to the existing project.
+// Cloudflare Workers settings, read by `npx wrangler deploy` after each push.
+// "name" must stay the same as the project in the Cloudflare dashboard.
 {
-  "name": "REPLACE-WITH-YOUR-PROJECT-NAME",
+  "name": "nexverrtech",
   "main": "deploy/worker.ts",
   "compatibility_date": "2026-12-01",
+  // Keep variables that were added in the dashboard.
+  "keep_vars": true,
+  "observability": { "enabled": true },
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
