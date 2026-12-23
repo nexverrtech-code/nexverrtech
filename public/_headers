@@ -15,7 +15,10 @@ https://:worker.:account.workers.dev/*
 /llms.txt
   Content-Type: text/plain; charset=utf-8
 
-/assets/*
+# No long cache for scripts and styles. These rules also apply to 404 answers, and during a
+# release a browser that stored one for a year would show a blank page. Files are
+# revalidated instead, which costs a tiny 304 answer. A missing font is harmless.
+/assets/*.woff2
   Cache-Control: public, max-age=31536000, immutable
 
 /og/*

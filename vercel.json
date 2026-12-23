@@ -89,7 +89,7 @@
       ]
     },
     {
-      "source": "/assets/(.*)",
+      "source": "/assets/(.*).woff2",
       "headers": [
         {
           "key": "Cache-Control",

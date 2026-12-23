@@ -20,6 +20,11 @@ export default defineConfig(({ isSsrBuild }) => ({
       ? {}
       : {
           output: {
+            // "v2" gave every file a new address after browsers had stored a
+            // "not found" answer for some of the old ones.
+            entryFileNames: 'assets/v2-[name]-[hash].js',
+            chunkFileNames: 'assets/v2-[name]-[hash].js',
+            assetFileNames: 'assets/v2-[name]-[hash][extname]',
             // React changes rarely; its own chunk stays cached across content
             // updates. Everything else follows the route and section splits.
             manualChunks(id) {

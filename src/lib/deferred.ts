@@ -12,8 +12,11 @@ const pending = new Set<() => void>();
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function deferred<T extends ComponentType<any>>(id: string, load: () => Promise<{ default: T }>) {
   return lazy(async () => {
-    if (typeof window !== 'undefined') await nearViewport(id);
-    return load();
+    if (typeof window === 'undefined' || !document.getElementById(id)) return load();
+    await nearViewport(id);
+    // If the code cannot be fetched, never settle: React then leaves the
+    // section's static HTML in place instead of taking the whole page down.
+    return load().catch(() => new Promise<never>(() => {}));
   });
 }
 

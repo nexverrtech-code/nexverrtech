@@ -184,6 +184,11 @@ for (const line of (await readFile(join(dist, '_redirects'), 'utf8')).split('\n'
   if (!to.includes(':') && !pages.has(to)) fail(`redirect ${from} leads to ${to}, which does not exist`);
 }
 
+// Header rules also apply to 404s. A stored "not found" for a script blanks the page.
+if (/^\/assets\/\*(\.js|\.css)?\s*\n(\s+.*\n)*?\s+Cache-Control:.*immutable/m.test(await readFile(join(dist, '_headers'), 'utf8'))) {
+  fail('_headers stores missing scripts for a year. Keep immutable to fonts only');
+}
+
 /* ------------------------------------------------------------------- secrets */
 
 const bundles = (await readdir(join(dist, 'assets'))).filter((file) => file.endsWith('.js'));
